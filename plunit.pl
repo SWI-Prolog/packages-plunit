@@ -886,7 +886,7 @@ run_unit(Unit:Tests) =>
         test_summary(Unit, Summary),
 	end_unit(Unit, Summary.put(time, Time)),
         cleanup(Module, UnitOptions)
-    ;   job_info(end(unit(Unit, _{error:setup_failed})))
+    ;   job_info(end(unit(Unit, #{error:setup_failed})))
     ).
 
 begin_unit(Unit) :-
@@ -1663,7 +1663,7 @@ test_summary(Unit, Summary) :-
 		     fixme:Fixme}.
 
 test_summary_passed(Summary) :-
-    _{failed: 0} :< Summary.
+    #{failed: 0} :< Summary.
 
 %!  report(+Time, +Options) is det.
 %
@@ -1672,7 +1672,7 @@ test_summary_passed(Summary) :-
 report(Time, _Options) :-
     test_summary(_, Summary),
     print_message(silent, plunit(Summary)),
-    _{ passed:Passed,
+    #{ passed:Passed,
        failed:Failed,
        timeout:Timeout,
        blocked:Blocked,
